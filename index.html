@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>get.tethral.ai — Tethral × Homebridge installer</title>
+<meta name="description" content="One-line installers for Homebridge + the Tethral plugin. Source is open and auditable on GitHub." />
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #16191e;
+    --text: #e7e9ec;
+    --muted: #9aa0a6;
+    --accent: #7dd3fc;
+    --border: #2a2f37;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fafafa;
+      --panel: #ffffff;
+      --text: #1a1d21;
+      --muted: #65707d;
+      --accent: #0369a1;
+      --border: #e4e7eb;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { background: var(--bg); color: var(--text); margin: 0; }
+  body { font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 4rem 1.25rem; max-width: 760px; margin-inline: auto; }
+  h1 { font-size: 1.75rem; margin: 0 0 0.25rem; }
+  .sub { color: var(--muted); margin: 0 0 2.25rem; }
+  h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 2rem 0 0.6rem; }
+  p { margin: 0 0 0.75rem; }
+  code, pre { font: 0.9rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  pre {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    overflow-x: auto;
+    margin: 0 0 0.6rem;
+  }
+  .label { color: var(--muted); font-size: 0.85rem; margin: 0 0 0.4rem; }
+  a { color: var(--accent); }
+  ul { padding-left: 1.2rem; }
+  li { margin: 0.25rem 0; }
+  .footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<h1>Tethral × Homebridge installer</h1>
+<p class="sub">One command. Sets up Homebridge + the <code>@tethralinc/homebridge-tethral</code> plugin.</p>
+
+<h2>Linux, macOS, Raspberry Pi, WSL2</h2>
+<p class="label">curl-to-shell</p>
+<pre>curl -fsSL https://get.tethral.ai/hb | sh</pre>
+
+<h2>Windows 11</h2>
+<p class="label">Elevated PowerShell (right-click → Run as administrator)</p>
+<pre>iwr -useb https://get.tethral.ai/hb.ps1 | iex</pre>
+
+<h2>What it does</h2>
+<ul>
+  <li>Detects your OS</li>
+  <li>Installs Node 22 and Homebridge if missing (via the official Homebridge install scripts)</li>
+  <li>Installs the <code>@tethralinc/homebridge-tethral</code> npm package</li>
+  <li>Restarts Homebridge so the new plugin is loaded</li>
+  <li>Prints the Homebridge UI URL where you finish setup (paste API token, pair iPhone)</li>
+</ul>
+<p>The Tethral API token is configured in the Homebridge UI <em>after</em> install, not in the script — so no secrets pass through the shell pipe.</p>
+
+<h2>Don't trust curl-to-shell?</h2>
+<p>Reasonable. Read the scripts first:</p>
+<ul>
+  <li>Bash source: <a href="https://github.com/Tethral-Inc/tethral-installer/blob/main/hb">hb</a></li>
+  <li>PowerShell source: <a href="https://github.com/Tethral-Inc/tethral-installer/blob/main/hb.ps1">hb.ps1</a></li>
+</ul>
+<p>Or download and inspect locally before running:</p>
+<pre>curl -fsSL https://get.tethral.ai/hb -o hb
+less hb
+sh hb</pre>
+
+<h2>Prefer to install Homebridge yourself?</h2>
+<p>Skip the installer entirely. Install Homebridge using the canonical method for your platform, then search the Homebridge UI's Plugins tab for <code>@tethralinc/homebridge-tethral</code>. Per-platform guides:</p>
+<ul>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/raspberry-pi.md">Raspberry Pi</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/synology.md">Synology NAS</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/qnap.md">QNAP NAS</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/macos.md">macOS</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/linux.md">Linux server</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/docker.md">Docker</a></li>
+  <li><a href="https://github.com/Tethral-Inc/homebridge-tethral/blob/latest/docs/install/windows.md">Windows (WSL2)</a></li>
+</ul>
+
+<div class="footer">
+  Source: <a href="https://github.com/Tethral-Inc/tethral-installer">github.com/Tethral-Inc/tethral-installer</a> ·
+  Plugin: <a href="https://github.com/Tethral-Inc/homebridge-tethral">github.com/Tethral-Inc/homebridge-tethral</a> ·
+  Apache 2.0
+</div>
+
+</body>
+</html>
